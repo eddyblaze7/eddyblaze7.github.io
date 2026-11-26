@@ -1,0 +1,14 @@
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+.idea/
+
+# Local tooling
+node_modules/
+*.log
+.env
+.env.*
