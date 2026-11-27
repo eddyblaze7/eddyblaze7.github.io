@@ -2,6 +2,14 @@
 
 All notable changes to this site. Format based on Keep a Changelog; versions follow SemVer.
 
+## [2.1.0] - 2026-11-27
+
+### Changed
+- Selected work: the EIRS Evidence AI illustrative demo is replaced by the product image, with click-to-enlarge.
+
+### Removed
+- `EirsDemo` component and its sample questions.
+
 ## [2.0.1] - 2026-11-27
 
 ### Changed

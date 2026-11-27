@@ -14,7 +14,7 @@ Built with **React 18 + Vite 5**. The production build is written to `docs/`, wh
 │   ├── App.jsx                # Page assembly, theme and active-section hooks, footer
 │   ├── config.js              # Contact details, links, form endpoint
 │   ├── data/content.js        # All copy: services, projects, packages, expertise…
-│   ├── components/            # Header, Hero, Services, Work, EirsDemo, TrackerDemo,
+│   ├── components/            # Header, Hero, Services, Work, EirsShowcase, TrackerDemo,
 │   │                          # Engage (steps, packages, agency), About, Contact, Icons
 │   └── styles/main.css        # Light and dark themes, brand colours, layout
 ├── public/                    # Copied as-is: images, 404.html, robots, sitemap, manifest
@@ -52,7 +52,7 @@ Always run `npm run build` before committing: the live site is whatever is in `d
 | Email, phone, WhatsApp, LinkedIn | `src/config.js` |
 | Turn on direct form delivery | `formEndpoint` in `src/config.js` (see below) |
 | Services, projects, packages, expertise, agency copy | `src/data/content.js` |
-| EIRS demo questions and sample documents | `EIRS_DEMO` in `src/data/content.js` |
+| EIRS product image | `public/img/eirs-evidence-ai.webp` and `.jpg` |
 | Brand colours (light and dark) | the `:root` blocks at the top of `src/styles/main.css` |
 | Portrait, logo, share image | `public/img/` |
 

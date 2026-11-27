@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icons.jsx";
-import EirsDemo from "./EirsDemo.jsx";
+import EirsShowcase from "./EirsShowcase.jsx";
 import TrackerDemo from "./TrackerDemo.jsx";
 import { EIRS, PROJECTS, TRAINING } from "../data/content.js";
 
@@ -45,7 +45,7 @@ export default function Work({ onDiscuss }) {
             <p className="caution">{EIRS.caution}</p>
             <button type="button" className="btn pri" onClick={() => onDiscuss("Private AI", "I'd like to discuss an EIRS pilot.")}>Discuss an EIRS Pilot</button>
           </div>
-          <EirsDemo />
+          <EirsShowcase />
         </article>
 
         <div className="proj-grid">

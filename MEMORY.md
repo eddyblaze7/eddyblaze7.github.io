@@ -7,7 +7,7 @@ Company website for Edd Innovation Solutions (Technology Solutions & Consulting)
 
 ## Architecture
 - React 18 + Vite 5; `npm run build` writes `docs/` (assetsDir `static`). No CI workflow; Pages deploys from branch.
-- Sections: Hero (service selector), Services, Work (EIRS demo, Evidence Prep, PAP stepper, VoiceTrans, training tracker demo), Engagement steps + packages, Agency partnership, About (portrait, expertise), Contact.
+- Sections: Hero (service selector), Services, Work (EIRS product image with lightbox, Evidence Prep, PAP stepper, VoiceTrans, training tracker demo), Engagement steps + packages, Agency partnership, About (portrait, expertise), Contact.
 - Theme: `data-theme` on <html>, stored as `edd-theme`; brand colours navy #0b3158, teal #0196b7, sky #6aa6dc, pale #c9edfb.
 - Contact form: `formEndpoint` empty → WhatsApp/email hand-off; Formspree URL → direct POST.
 

@@ -93,50 +93,6 @@ export const EIRS = {
     "Answers depend on the quality of the source documents. Confidence values are retrieval heuristics, not guarantees, so every answer comes with the evidence to check it.",
 };
 
-// Illustrative demo: fictional sample documents only.
-export const EIRS_DEMO = {
-  library: [
-    { id: "d1", name: "Sample_Supply_Agreement_2026.pdf", kind: "PDF", pages: 14 },
-    { id: "d2", name: "Sample_Leave_Policy_v3.docx", kind: "DOCX", pages: 6 },
-    { id: "d3", name: "Sample_Board_Briefing_Q3.pptx", kind: "PPTX", pages: 18 },
-  ],
-  questions: [
-    {
-      q: "How much notice is needed to terminate the supply agreement?",
-      scope: "d1",
-      answer:
-        "Either party may terminate the agreement by giving 60 days' written notice. Termination for a material breach can take effect after 30 days if the breach is not remedied.",
-      confidence: "High",
-      cites: [
-        { doc: "d1", page: 11, snippet: "…either Party may terminate this Agreement by giving not less than sixty (60) days' written notice to the other Party…" },
-        { doc: "d1", page: 11, snippet: "…where the breach is not remedied within thirty (30) days of notice, the non-breaching Party may terminate with immediate effect…" },
-      ],
-    },
-    {
-      q: "How many days of annual leave do new staff get?",
-      scope: "all",
-      answer:
-        "Staff in their first year receive 18 working days of annual leave. Up to 5 unused days can be carried into the next year with a manager's approval.",
-      confidence: "High",
-      cites: [
-        { doc: "d2", page: 2, snippet: "…employees in their first year of service are entitled to eighteen (18) working days of annual leave…" },
-        { doc: "d2", page: 3, snippet: "…a maximum of five (5) days may be carried forward, subject to line-manager approval…" },
-      ],
-    },
-    {
-      q: "What risks did the Q3 board briefing highlight?",
-      scope: "d3",
-      answer:
-        "The briefing listed three risks: delayed supplier deliveries, rising fuel costs for distribution, and the need to replace two ageing generators before the dry season.",
-      confidence: "Medium",
-      cites: [
-        { doc: "d3", page: 9, snippet: "Key risks: (1) supplier delivery delays (2) distribution fuel costs…" },
-        { doc: "d3", page: 10, snippet: "…two generators at the depot are due for replacement ahead of the dry season…" },
-      ],
-    },
-  ],
-};
-
 export const PROJECTS = [
   {
     id: "prep",
