@@ -1,78 +1,80 @@
-# Edmund Amarh — personal and company site
+# Edd Innovation Solutions — website
 
-Source for **https://eddyblaze7.github.io/**, the landing page of Edmund Amarh, Founder & Technology Consultant at Edd Innovation Solutions (Accra, Ghana).
+Source for **https://eddyblaze7.github.io/**, the landing page of Edd Innovation Solutions (Technology Solutions & Consulting), led by Edmund Amarh, Founder & Technology Consultant.
 
-A static site with no build step: plain HTML, CSS and JavaScript with self-hosted fonts. GitHub Pages publishes the `docs/` folder of the `main` branch on every push.
+Built with **React 18 + Vite 5**. The production build is written to `docs/`, which GitHub Pages serves from the `main` branch.
 
 ## Structure
 
 ```text
 .
-├── docs/                      # Everything in here is published by GitHub Pages
-│   ├── index.html             # Page layout and fixed copy
-│   ├── 404.html               # Not-found page
-│   ├── assets/
-│   │   ├── css/main.css       # All styles (light and dark themes)
-│   │   ├── js/config.js       # Contact email and profile links
-│   │   ├── js/data.js         # Projects, schematic routes, services, tools
-│   │   ├── js/main.js         # Rendering and interactions
-│   │   ├── fonts/             # Schibsted Grotesk (SIL OFL)
-│   │   └── img/               # Favicon, touch icon, social preview (og.png)
-│   ├── robots.txt
-│   ├── sitemap.xml
-│   └── site.webmanifest
-├── CHANGELOG.md
-├── AGENTS.md / MEMORY.md / HANDOFF.md   # Notes for coding agents and future work
-└── LICENSE
+├── index.html                 # HTML shell: SEO tags, theme bootstrap, structured data
+├── src/
+│   ├── main.jsx               # Entry: fonts, styles, <App />
+│   ├── App.jsx                # Page assembly, theme and active-section hooks, footer
+│   ├── config.js              # Contact details, links, form endpoint
+│   ├── data/content.js        # All copy: services, projects, packages, expertise…
+│   ├── components/            # Header, Hero, Services, Work, EirsDemo, TrackerDemo,
+│   │                          # Engage (steps, packages, agency), About, Contact, Icons
+│   └── styles/main.css        # Light and dark themes, brand colours, layout
+├── public/                    # Copied as-is: images, 404.html, robots, sitemap, manifest
+├── docs/                      # BUILD OUTPUT, published by GitHub Pages (do not edit by hand)
+├── vite.config.js
+└── package.json
 ```
 
-## Run it locally
+## Develop
 
-Any static server works. From the repository root:
+Requires Node.js 18 or newer.
 
 ```powershell
-python -m http.server 8000 --directory docs
+npm install
+npm run dev        # http://localhost:5173 with live reload
 ```
 
-Then open http://localhost:8000.
+## Publish
+
+```powershell
+npm run build      # rebuilds docs/
+git add -A
+git commit -m "Describe the change"
+git push
+```
+
+GitHub Pages republishes within a minute or two (see the repository's **Actions** tab). Pages setting: **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+
+Always run `npm run build` before committing: the live site is whatever is in `docs/`.
 
 ## Common edits
 
 | To change | Edit |
 | --- | --- |
-| Contact email, GitHub or LinkedIn links | `docs/assets/js/config.js` |
-| Add or update a project | the `P` array in `docs/assets/js/data.js` |
-| Services, schematic routes, tool list | `S`, `R` and `TOOLS` in `docs/assets/js/data.js` |
-| Headline, about text, section copy | `docs/index.html` |
-| Colours and type | the `:root` variables at the top of `docs/assets/css/main.css` |
+| Email, phone, WhatsApp, LinkedIn | `src/config.js` |
+| Turn on direct form delivery | `formEndpoint` in `src/config.js` (see below) |
+| Services, projects, packages, expertise, agency copy | `src/data/content.js` |
+| EIRS demo questions and sample documents | `EIRS_DEMO` in `src/data/content.js` |
+| Brand colours (light and dark) | the `:root` blocks at the top of `src/styles/main.css` |
+| Portrait, logo, share image | `public/img/` |
 
-Each project entry has: `id`, `name`, `sub`, `field`, `does`, `st` (status), `lv` (`"live"`, `"mid"` or `""` for the status dot), `built` (list), `next`, `stack` (list). The field filter and counts update automatically.
+## Contact form
 
-After changing the hero, regenerate `docs/assets/img/og.png` (1200×630) so link previews match.
+The form validates input, blocks simple bots with a hidden field, keeps a draft in the visitor's browser and shows sending, success and error states.
 
-## Deployment
+- **With `formEndpoint` empty (current):** after validation the visitor sends the prepared enquiry through WhatsApp or email with one click.
+- **With a form service:** create a free form at [Formspree](https://formspree.io) using `eddsinnovations@gmail.com`, paste its URL (`https://formspree.io/f/xxxxxxx`) into `formEndpoint`, rebuild and push. Messages then arrive in the inbox directly; server-side validation and spam filtering are handled by Formspree, and no credentials live in this repository. If sending fails, the visitor keeps their text and gets WhatsApp and email fallbacks.
 
-GitHub Pages serves the `docs/` folder of `main`. Every push to `main` republishes the site within a minute or two; progress shows under the repository's **Actions** tab ("pages build and deployment").
+After changing the form, test: a valid enquiry from desktop and phone, an invalid email, and a failed submission followed by a retry.
 
-One-time setting: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, folder: `/docs`**.
+## Theme
 
-`docs/.nojekyll` turns off Jekyll processing so every file is served as-is.
+The page follows the visitor's system theme on first visit. The sun/moon button switches light and dark and remembers the choice (`localStorage` key `edd-theme`). A small script in `index.html` applies it before the page paints.
 
-Before pushing, check the JavaScript parses:
+## Content rules
 
-```powershell
-node --check docs/assets/js/config.js; node --check docs/assets/js/data.js; node --check docs/assets/js/main.js
-```
-
-Later, if a build step or automated checks are needed, switch the Pages source to **GitHub Actions** and add a workflow under `.github/workflows/`.
-
-### Custom domain (later)
-
-1. Add a `docs/CNAME` file containing the domain, for example `www.example.com`.
-2. Point DNS at GitHub Pages (a `CNAME` record to `eddyblaze7.github.io`, or the four GitHub `A` records for an apex domain).
-3. Set the domain under **Settings → Pages** and tick **Enforce HTTPS**.
-4. Update the URLs in `docs/index.html` (canonical, Open Graph, JSON-LD), `docs/robots.txt` and `docs/sitemap.xml`.
+- Claims about EIRS Evidence AI stay within `EIRS_CAPABILITIES_TRUTHMODE` (no OCR, no spreadsheet uploads, one shared collection per deployment, no browser client).
+- Demo screens use fictional sample documents only.
+- Add client names, testimonials, logos or metrics only with approval and evidence.
 
 ## Licence
 
-Code is MIT licensed. Written content, project descriptions, name and images are © Edmund Amarh, all rights reserved. Fonts are under the SIL Open Font License (see `docs/assets/fonts/OFL-LICENSE.txt`).
+Code is MIT licensed. Written content, project descriptions, the names "Edmund Amarh" and "Edd Innovation Solutions", the logo and the images in `public/img` are © Edmund Amarh, all rights reserved. Plus Jakarta Sans is under the SIL Open Font License.

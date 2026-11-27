@@ -1,0 +1,13 @@
+{
+  "name": "Edd Innovation Solutions",
+  "short_name": "Edd Innovation",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0b3158",
+  "icons": [
+    { "src": "/img/favicon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "/img/logo-mark-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

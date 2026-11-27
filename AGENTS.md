@@ -5,9 +5,8 @@ Follow the workspace rules in `../AGENTS.md` first (HANDOFF.md, explain before c
 ## Project rules
 
 - Read `HANDOFF.md`, then `MEMORY.md`, before changing anything. Update both before handing back, and update this project's entry in `../MEMORY.md`.
-- Only `docs/` is published. Keep it a static site with no build step unless the user asks for one.
-- Content lives in `docs/assets/js/data.js` and `docs/assets/js/config.js`; layout in `docs/index.html`; styles in `docs/assets/css/main.css`.
-- Never invent clients, testimonials, metrics or credentials. Project facts must come from the project repositories or from the user.
-- Never put a private email address or phone number on the site unless the user gives it for publishing.
-- Check at 390px and 1280px wide, in light and dark, with no horizontal scroll and no console errors, before committing.
+- React + Vite source lives in `src/` and `public/`. `docs/` is build output: never edit it by hand; run `npm run build`.
+- Copy lives in `src/data/content.js`; contact settings in `src/config.js`.
+- Never invent clients, testimonials, metrics or credentials. EIRS claims must stay within its TruthMode capabilities document.
+- Check at 390px, 768px and 1280px, in light and dark, with no horizontal scroll and no console errors, before committing.
 - Add an entry to `CHANGELOG.md` for every user-visible change.

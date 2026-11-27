@@ -2,10 +2,26 @@
 
 All notable changes to this site. Format based on Keep a Changelog; versions follow SemVer.
 
+## [2.0.0] - 2026-11-26
+
+### Changed
+- Rebuilt with React 18 and Vite; build output goes to `docs/` for GitHub Pages.
+- Repositioned as the Edd Innovation Solutions company site ("Smarter Technology. Stronger Business."), with Edmund Amarh as the visible founder.
+- Brand colours from the company profile (navy, teal, sky, pale blue) and logo.
+
+### Added
+- Light and dark theme switch, remembered per visitor.
+- Interactive hero service selector, services with problem-first copy and "Discuss this" buttons that preselect the enquiry interest.
+- EIRS Evidence AI lead project with an illustrative question-answer-evidence demo and a "Not yet included" scope tab.
+- EIRS Evidence Prep, Python Automation Platform & Studio (workflow animation), VoiceTrans and practical training with a live contact-tracker demo.
+- Engagement steps, six service packages, agency partnership section, Meet Edmund with portrait and expertise accordion.
+- Enquiry form with validation, honeypot, saved draft, WhatsApp/email delivery and optional Formspree endpoint.
+- Mobile menu with keyboard support, skip link, Open Graph share image from the company cover.
+
+### Removed
+- Atewa AI, Radio Traffic Transcriber, LeadFlow GH, VIIS and the earlier offline-RAG prototype from the public project list.
+
 ## [1.0.0] - 2026-11-26
 
 ### Added
-- Landing page: hero with interactive offline-AI schematic, project register with field filter and detail dialog, services, approach, about, and contact brief builder.
-- Content split into `config.js` (contact and links) and `data.js` (projects, routes, services, tools).
-- Light and dark themes, self-hosted Schibsted Grotesk fonts, 404 page, social preview image, favicon, sitemap, robots.txt, web manifest and JSON-LD person data.
-- Published from the `docs/` folder of `main` with GitHub Pages.
+- First static version of the site.
