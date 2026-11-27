@@ -2,6 +2,11 @@
 
 All notable changes to this site. Format based on Keep a Changelog; versions follow SemVer.
 
+## [2.0.1] - 2026-11-27
+
+### Changed
+- LinkedIn link updated to linkedin.com/in/edmund-ashitey-amarh.
+
 ## [2.0.0] - 2026-11-26
 
 ### Changed

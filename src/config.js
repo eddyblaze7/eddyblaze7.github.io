@@ -13,7 +13,7 @@ export const SITE = {
   whatsapp: "233545371045",
 
   links: {
-    linkedin: "https://www.linkedin.com/in/edmund-amarh-3362243b",
+    linkedin: "https://www.linkedin.com/in/edmund-ashitey-amarh/",
     github: "https://github.com/eddyblaze7",
   },
 
